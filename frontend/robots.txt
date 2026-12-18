@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://haroohanleaf.vercel.app/sitemap.xml
