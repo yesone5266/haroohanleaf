@@ -255,3 +255,139 @@
     background-color: var(--color-bg-main);
     color: var(--color-primary-dark);
 }
+
+/* 휴대폰 홈 화면 */
+@media (max-width: 480px) {
+    .month-toggle {
+        display: block;
+        margin-left: auto;
+        padding: 10px 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--color-primary);
+    }
+
+    /* 키우는 식물 */
+    .home-plant:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background-color: var(--color-border);
+        border-radius: 16px;
+        padding: 12px 16px;
+    }
+
+    .home-plant img {
+        width: 104px;
+        height: 104px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    .home-plant-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .home-plant-info strong {
+        font-size: 18px;
+    }
+
+    .home-plant-info p {
+        font-size: 13px;
+        margin-bottom: 8px;
+        word-break: keep-all;
+    }
+
+    .home-plant-bar {
+        height: 8px;
+        border-radius: 4px;
+        background-color: var(--color-white);
+        overflow: hidden;
+    }
+
+    .home-plant-bar div {
+        width: 0;
+        height: 100%;
+        background-color: var(--color-primary-active);
+        transition: width 0.2s;
+    }
+
+    /* 한 주 달력: "전체 보기"를 누르면 한 달 달력으로 바뀐다 */
+    .week-strip {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+    }
+
+    .calendar-card,
+    .home-section.show-month .week-strip {
+        display: none;
+    }
+
+    .home-section.show-month .calendar-card {
+        display: block;
+    }
+
+    .week-day-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 0;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .week-day-btn small {
+        font-size: 11px;
+    }
+
+    .week-day-btn.sun { color: var(--color-danger); }
+    .week-day-btn.sat { color: #7a94c4; }
+
+    .week-day-btn.today {
+        background-color: #e0e9d4;
+    }
+
+    .week-day-btn.selected {
+        background-color: var(--color-primary-active);
+        color: var(--color-white);
+    }
+
+    .calendar-day-btn {
+        height: 36px;
+    }
+
+    .calendar-nav-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* 손가락으로 누르기 쉽게 */
+    .btn-add-todo {
+        padding: 10px 16px;
+    }
+
+    .todo-item {
+        min-height: 52px;
+        padding: 8px 8px 8px 16px;
+    }
+
+    .todo-actions {
+        opacity: 1; /* 휴대폰에는 마우스가 없어 항상 보여준다 */
+        gap: 0;
+        flex-shrink: 0;
+    }
+
+    .todo-action-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .todo-action-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+    }
+}

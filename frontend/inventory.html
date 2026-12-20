@@ -6,6 +6,9 @@
     <meta name="description" content="매일의 할 일을 달성하고 나만의 식물을 키워보세요. 목표와 함께 성장하는 식물 키우기 투두앱, 하루한잎.">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#eff2eb">
     <title>인벤토리 - 하루한잎</title>
     <link rel="stylesheet" href="common.css">
     <link rel="stylesheet" href="inventory.css">
@@ -29,7 +32,15 @@
                     <span id="total-collection-count" class="collection-count">0 / 10</span>
                 </div>
 
-                <div id="collection-groups-container">
+                <!-- 휴대폰: 등급 고르기 -->
+                <div class="grade-filter mobile-only" id="grade-filter">
+                    <button data-grade="all" aria-pressed="true">전체</button>
+                    <button data-grade="common" aria-pressed="false">일반</button>
+                    <button data-grade="rare" aria-pressed="false">희귀</button>
+                    <button data-grade="epic" aria-pressed="false">에픽</button>
+                </div>
+
+                <div id="collection-groups-container" data-filter="all">
                     <!-- 등급별 도감이 렌더링될 곳 -->
                 </div>
             </section>
@@ -43,6 +54,8 @@
         <bottom-nav active="inventory"></bottom-nav>
     </div>
     <script src="navigation.js" defer></script>
+    <script src="plants.js" defer></script>
     <script src="inventory.js" defer></script>
+    <script src="pwa.js" defer></script>
 </body>
 </html>

@@ -8,6 +8,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
     <meta name="google-site-verification" content="SAKyljq479Mi1nCEeEyyI1LmR2WbL1u4XAb38trXuWw" />
     <meta name="google-site-verification" content="ZV8FNcAlkNVHxc6oHrExdO6Lam36RKMywRzefe8pmdo" />
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#eff2eb">
     <title>하루한잎 - 목표와 함께 자라는 식물</title>
     <link rel="canonical" href="https://haroohanleaf.vercel.app/">
     <meta property="og:type" content="website">
@@ -64,14 +67,19 @@
                                 할 일을 완료할 때마다 식물이 자랍니다.<br>
                                 목표를 달성하며 나만의 식물 컬렉션을 키워보세요.
                             </p>
+                            <p class="hero-desc-mobile mobile-only">할 일을 끝내면 식물이 자라요</p>
                             <div class="hero-cta">
                                 <a href="/login" class="btn-primary-large">무료로 시작하기</a>
                             </div>
                         </div>
                         <div class="hero-mockup-wrapper">
                             <div class="hero-mockup-decoration hero-mockup-decoration--br"></div>
+                            <img src="/assets/favicon-192.png" alt="" class="hero-mascot mobile-only">
                             <div class="hero-mockup-card">
-                                <img src="/assets/홈.png" alt="하루한잎 홈 화면" class="mockup-screenshot">
+                                <picture>
+                                    <source media="(max-width: 480px)" srcset="/assets/home-mobile.png">
+                                    <img src="/assets/홈.png" alt="하루한잎 홈 화면" class="mockup-screenshot">
+                                </picture>
                             </div>
                         </div>
                     </div>
@@ -115,6 +123,7 @@
                             <div class="steps-list">
                                 <div class="step-item">
                                     <div class="step-number">01</div>
+                                    <img src="/assets/seed.png" alt="" class="step-img mobile-only">
                                     <div class="step-text">
                                         <h3>할 일 등록</h3>
                                         <p>오늘 해야 할 목표를 캘린더에 등록하세요. 학습, 운동, 독서 무엇이든 괜찮아요.</p>
@@ -122,6 +131,7 @@
                                 </div>
                                 <div class="step-item">
                                     <div class="step-number">02</div>
+                                    <img src="/assets/sprout.png" alt="" class="step-img mobile-only">
                                     <div class="step-text">
                                         <h3>목표 완료</h3>
                                         <p>완료한 할 일을 체크하면 내 식물이 EXP를 얻고 한 단계씩 성장해요.</p>
@@ -129,6 +139,7 @@
                                 </div>
                                 <div class="step-item">
                                     <div class="step-number">03</div>
+                                    <img src="/assets/tulip.png" alt="" class="step-img mobile-only">
                                     <div class="step-text">
                                         <h3>식물 수집</h3>
                                         <p>꾸준히 목표를 달성하면 새로운 식물을 수집하고 나만의 컬렉션을 완성해요.</p>
@@ -218,6 +229,13 @@
                 </div>
             </footer>
         </div>
+
+        <!-- 휴대폰: 항상 아래에 보이는 시작 버튼 -->
+        <div class="mobile-cta mobile-only">
+            <a href="/register" class="mobile-cta-start">무료로 시작하기</a>
+            <p>이미 계정이 있나요? <a href="/login">로그인</a></p>
+        </div>
     </div>
+    <script src="pwa.js" defer></script>
 </body>
 </html>

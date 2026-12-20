@@ -161,3 +161,14 @@
 .custom-prompt-btn-submit:hover {
     background-color: var(--color-primary-active);
 }
+
+@media (max-width: 480px) {
+    .custom-prompt-input {
+        font-size: 16px; /* 아이폰 자동 확대 방지 */
+    }
+
+    .custom-toast-btn,
+    .custom-prompt-actions button {
+        min-height: 44px;
+    }
+}

@@ -1,9 +1,3 @@
-const PLANT_NAME_MAP = {
-  daisy: '데이지', tulip: '튤립', sunflower: '해바라기', rose: '장미',
-  lavender: '라벤더', monkey_tail_cactus: '원숭이 꼬리선인장', hibiscus: '히비스커스',
-  lily: '백합', aloe: '알로에', lily_of_the_valley: '은방울 꽃'
-};
-
 const GRADE_INFO = {
   common: { label: '일반', className: 'common', count: 4, plants: ['daisy', 'tulip', 'sunflower', 'rose'] },
   rare: { label: '희귀', className: 'rare', count: 3, plants: ['lavender', 'monkey_tail_cactus', 'hibiscus'] },
@@ -12,6 +6,14 @@ const GRADE_INFO = {
 
 document.addEventListener('DOMContentLoaded', () => {
   fetchInventoryData();
+
+  const filter = document.getElementById('grade-filter');
+  filter.addEventListener('click', (e) => {
+    const selected = e.target.closest('button');
+    if (!selected) return;
+    document.getElementById('collection-groups-container').dataset.filter = selected.dataset.grade;
+    filter.querySelectorAll('button').forEach((btn) => btn.setAttribute('aria-pressed', btn === selected));
+  });
 });
 
 async function fetchInventoryData() {
@@ -50,8 +52,7 @@ function renderCurrentPlant(plant) {
 
   const gradeInfo = GRADE_INFO[plant.grade];
 
-  let imgName = plant.stage === 'seed' ? 'seed' : (plant.stage === 'sprout' ? 'sprout' : plant.plant_type);
-  let plantName = plant.stage === 'seed' ? '씨앗' : (plant.stage === 'sprout' ? '새싹' : PLANT_NAME_MAP[plant.plant_type]);
+  const { image: imgName, name: plantName } = getPlantView(plant);
   let plantDesc = plant.stage === 'seed' ? '어떤 식물이 될까요?' : (plant.stage === 'sprout' ? '건강하게 자라고 있어요!' : '곧 수집할 수 있어요!');
 
   let stageLabel = plant.stage === 'seed' ? '1단계' : (plant.stage === 'sprout' ? '2단계' : '3단계');
@@ -122,7 +123,7 @@ function renderCollection(collection) {
     }).join('');
 
     html += `
-      <div class="grade-group-card">
+      <div class="grade-group-card" data-grade="${grade}">
           <div class="grade-group-header">
               <div class="grade-group-title-wrapper">
                   <div class="grade-dot ${info.className}"></div>

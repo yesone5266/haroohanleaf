@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initCalendar();
     renderCalendar();
     loadAndRenderTodos();
+    loadHomePlant();
+    mobileScreen.addEventListener('change', loadHomePlant);
 });
 
 // --- API 통신 함수 ---
@@ -84,6 +86,70 @@ const loadAndRenderTodos = async () => {
     renderTodoList();
 };
 
+// --- 휴대폰 화면: 키우는 식물과 한 주 달력 ---
+
+const mobileScreen = window.matchMedia('(max-width: 480px)');
+
+async function loadHomePlant() {
+    if (!mobileScreen.matches) return;
+    try {
+        const response = await fetch('/api/plants/current');
+        if (!response.ok) throw new Error('식물 조회 실패');
+        const { plant } = await response.json();
+        // 식물을 다 모으면 키우는 식물이 없다
+        document.getElementById('home-plant').hidden = !plant;
+        if (!plant) return;
+
+        const { image, name } = getPlantView(plant);
+        document.getElementById('home-plant-img').src = `/assets/${image}.png`;
+        document.getElementById('home-plant-name').textContent = name;
+    } catch (error) {
+        console.error('식물 로드 실패:', error);
+    }
+}
+
+function renderPlantProgress(completed, total) {
+    const left = total - completed;
+    let message = `할 일 ${left}개가 남았어요`;
+    if (total === 0) message = '할 일을 추가해 보세요';
+    else if (left === 0) message = '할 일을 모두 마쳤어요!';
+
+    document.getElementById('home-plant-message').textContent = message;
+    document.getElementById('home-plant-bar-fill').style.width = total ? `${(completed / total) * 100}%` : '0';
+}
+
+function renderWeek() {
+    const strip = document.getElementById('week-strip');
+    strip.innerHTML = '';
+
+    ['일', '월', '화', '수', '목', '금', '토'].forEach((label, i) => {
+        // 선택한 날짜가 들어 있는 주의 일요일부터 토요일까지
+        const date = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate() - selectedDate.getDay() + i);
+        const btn = document.createElement('button');
+        btn.className = 'week-day-btn';
+        if (i === 0) btn.classList.add('sun');
+        if (i === 6) btn.classList.add('sat');
+        if (date.getTime() === realToday.getTime()) btn.classList.add('today');
+        if (date.getTime() === selectedDate.getTime()) btn.classList.add('selected');
+        btn.innerHTML = `<small>${label}</small>${date.getDate()}`;
+        btn.addEventListener('click', () => {
+            selectedDate = date;
+            currentDate = new Date(date.getFullYear(), date.getMonth(), 1);
+            renderCalendar();
+            loadAndRenderTodos();
+        });
+        strip.appendChild(btn);
+    });
+    renderMonthToggle();
+}
+
+function renderMonthToggle() {
+    const isOpen = document.querySelector('.home-section').classList.contains('show-month');
+    const btn = document.getElementById('month-toggle-btn');
+    btn.textContent = isOpen ? '한 주만 보기' : `${selectedDate.getMonth() + 1}월 전체 보기`;
+    btn.setAttribute('aria-expanded', isOpen);
+}
+
 // --- 달력 ---
 
 function initCalendar() {
@@ -95,6 +161,11 @@ function initCalendar() {
     document.getElementById('next-month-btn').addEventListener('click', () => {
         currentDate.setMonth(currentDate.getMonth() + 1);
         renderCalendar();
+    });
+
+    document.getElementById('month-toggle-btn').addEventListener('click', () => {
+        document.querySelector('.home-section').classList.toggle('show-month');
+        renderMonthToggle();
     });
 
     document.getElementById('add-todo-btn').addEventListener('click', async () => {
@@ -172,6 +243,8 @@ function renderCalendar() {
     for (let i = 1; i <= remainingCells; i++) {
         daysContainer.appendChild(createDayBtn(year, month + 1, i, true));
     }
+
+    renderWeek();
 }
 
 // --- 할 일 목록 렌더링 ---
@@ -184,6 +257,7 @@ function renderTodoList() {
     title.textContent = `${selectedDate.getMonth() + 1}월 ${selectedDate.getDate()}일 할일`;
 
     const todos = currentTodos;
+    renderPlantProgress(todos.filter(t => t.is_completed).length, todos.length);
 
     if (todos.length === 0) {
         statusLabel.textContent = '0/0 완료';
@@ -268,6 +342,7 @@ function renderTodoList() {
             try {
                 await toggleTodo(todo.id);
                 await loadAndRenderTodos();
+                loadHomePlant(); // 완료하면 식물이 자랄 수 있다
             } catch (error) {
                 console.error('할 일 상태 변경 실패:', error);
                 AppDialog.alert('상태 변경에 실패했습니다.');
